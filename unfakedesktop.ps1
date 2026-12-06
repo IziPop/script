@@ -4,5 +4,7 @@ $f = "$env:TEMP\orig_wp.txt"
 if(Test-Path $f){$w = (Get-Content $f).Trim(); if($w){$wp::SystemParametersInfo(0x14,0,$w,3)}}
 # Remettre les icones du bureau
 Set-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name HideIcons -Value 0
-# Relancer explorer sans ouvrir de fenetre
-taskkill /f /im explorer.exe | Out-Null
+# Redemarrer le shell proprement
+Stop-Process -Name explorer -Force
+Start-Sleep 2
+Start-Process "$env:WINDIR\explorer.exe"
