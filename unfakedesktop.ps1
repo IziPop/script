@@ -4,10 +4,11 @@ public class W{[DllImport("user32.dll",CharSet=CharSet.Auto)]public static exter
 "@
 # Restaurer le wallpaper original
 $f = "$env:TEMP\orig_wp.txt"
-if(Test-Path $f){$wp = Get-Content $f; [W]::SystemParametersInfo(0x14,0,$wp,3)}
+if(Test-Path $f){$wp = (Get-Content $f).Trim(); if($wp){[W]::SystemParametersInfo(0x14,0,$wp,3)}}
 # Remettre les icones du bureau
 $r = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+Remove-ItemProperty $r -Name HideIcons -ErrorAction SilentlyContinue
 Set-ItemProperty $r -Name HideIcons -Value 0
-Stop-Process -Name explorer -Force
-Start-Sleep 1
-Start-Process explorer
+taskkill /f /im explorer.exe | Out-Null
+Start-Sleep 2
+Start-Process explorer.exe
