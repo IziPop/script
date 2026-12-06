@@ -16,5 +16,7 @@ $wp = Add-Type -MemberDefinition '[DllImport("user32.dll",CharSet=CharSet.Auto)]
 $wp::SystemParametersInfo(0x14,0,$p,3)
 # Cacher les icones du bureau via registre
 Set-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name HideIcons -Value 1
-# Relancer explorer sans ouvrir de fenetre (Windows le relance tout seul)
-taskkill /f /im explorer.exe | Out-Null
+# Redemarrer le shell proprement
+Stop-Process -Name explorer -Force
+Start-Sleep 2
+Start-Process "$env:WINDIR\explorer.exe"
