@@ -13,7 +13,7 @@ powershell -w 1 -c "iex(irm https://raw.github.com/IziPop/script/main/NOM.ps1)"
 
 | Script | Effet | Reversible |
 |--------|-------|------------|
-| `bsod.ps1` | Faux ecran bleu (Blue Screen) | Fermer la fenetre |
+| `bsod.ps1` | Faux ecran bleu (Blue Screen) | Fermer la fenetre + annuler le timer d'arret (`shutdown /a` dans cmd) |
 | `screen1.ps1` | Rotation ecran 180° | Lancer `screen2.ps1` |
 | `screen2.ps1` | Remet l'ecran a l'endroit | - |
 | `swapclick.ps1` | Inverse clic gauche/droit | Lancer `unswapclick.ps1` |
